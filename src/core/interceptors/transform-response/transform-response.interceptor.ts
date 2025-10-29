@@ -6,22 +6,44 @@ import {
 } from '@nestjs/common';
 import { map, Observable } from 'rxjs';
 
+interface ResponseWithMeta<T = unknown> {
+  data: T;
+  meta: Record<string, unknown>;
+}
+
+function isResponseWithMeta(value: unknown): value is ResponseWithMeta {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'data' in value &&
+    'meta' in value &&
+    typeof (value as ResponseWithMeta).meta === 'object'
+  );
+}
+
 @Injectable()
 export class TransformResponseInterceptor implements NestInterceptor {
-  intercept(context: ExecutionContext, next: CallHandler): Observable<any> {
-    // -- before the root handler is called
+  intercept(
+    context: ExecutionContext,
+    next: CallHandler,
+  ): Observable<ResponseWithMeta> {
     return next.handle().pipe(
-      map((response) => {
+      map((response: unknown) => {
         if (!response) {
-          return { data: [] };
+          return { data: [], meta: {} };
         }
-        if (response.data && response.meta) {
+
+        if (isResponseWithMeta(response)) {
           return {
             data: response.data,
             meta: response.meta,
           };
         }
-        return { data: response };
+
+        return {
+          data: response,
+          meta: {},
+        };
       }),
     );
   }

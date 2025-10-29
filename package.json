@@ -1,10 +1,10 @@
 {
   "name": "ags-nest-starter",
   "version": "0.0.1",
-  "description": "",
-  "author": "",
+  "description": "A starter template for NestJS applications with Prisma, Redis caching, and Winston logging.",
+  "author": "Anas Ghareib",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "scripts": {
     "build": "nest build",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
@@ -34,7 +34,7 @@
     "@nestjs/platform-express": "^11.0.1",
     "@prisma/client": "^6.18.0",
     "cache-manager": "^7.2.4",
-    "cache-manager-redis-store": "^2.0.0",
+    "cache-manager-redis-store": "2",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.14.2",
     "helmet": "^8.1.0",
@@ -52,6 +52,7 @@
     "@types/express": "^5.0.0",
     "@types/jest": "^30.0.0",
     "@types/node": "^22.10.7",
+    "@types/redis": "^4.0.11",
     "@types/supertest": "^6.0.2",
     "eslint": "^9.18.0",
     "eslint-config-prettier": "^10.0.1",
@@ -84,7 +85,10 @@
       "**/*.(t|j)s"
     ],
     "coverageDirectory": "../coverage",
-    "testEnvironment": "node"
+    "testEnvironment": "node",
+    "moduleNameMapper": {
+      "^@/(.*)$": "<rootDir>/$1"
+    }
   },
   "prisma": {
     "schema": "./prisma/schema.prisma"

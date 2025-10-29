@@ -13,10 +13,6 @@ export class AppService {
   ) {}
 
   getHello() {
-    this.logger.log(`Calling log from inside getHello method`, this.context, {
-      userId: 123,
-      superAdmin: true,
-    });
     const env = this.configService.get<string>('environment');
     console.log('Environment Variable TEST:', env);
     return {
