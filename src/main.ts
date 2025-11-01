@@ -1,16 +1,15 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
-import helmet from 'helmet';
-import { ValidationPipe } from '@nestjs/common';
-import { LoggerService } from './core/logger/logger.service';
+import { Logger } from 'nestjs-pino';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule, {
-    bufferLogs: true,
-  });
-  app.useLogger(app.get(LoggerService));
-  app.use(helmet());
-  app.useGlobalPipes(new ValidationPipe({ whitelist: true }));
-  await app.listen(process.env.PORT ?? 3000);
+  const app = await NestFactory.create(AppModule);
+  app.useLogger(app.get(Logger));
+  await app.listen(3000);
 }
-void bootstrap();
+
+// call bootstrap and explicitly ignore the returned promise here
+bootstrap().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

@@ -23,10 +23,14 @@
     "noUnusedLocals": true,
     "noUncheckedIndexedAccess": true,
     "strict": true,
+    "noImplicitReturns": true,
+    "noImplicitOverride": true,
+
+    "useUnknownInCatchVariables": true,
     "paths": {
       "@/*": ["src/*"]
     }
   },
-  "include": ["src/**/*", "test/**/*"],
+  "include": ["src/**/*", "test/**/*", "src/types"],
   "exclude": ["node_modules", "dist"]
 }
